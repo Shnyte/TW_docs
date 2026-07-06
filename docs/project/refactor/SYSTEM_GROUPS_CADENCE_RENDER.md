@@ -359,7 +359,7 @@ suffit.
   thème (à aligner sur cette spec une fois livrée).
 - [SPECS.md §10, §11](../SPECS.md) — cadence & réseau (déjà corrigés).
 - [ARCHITECTURE.md §7.4](../ARCHITECTURE.md) — ordering des intents (déjà corrigé).
-- [NETWORK_GECS.md §10.1](../NETWORK_GECS.md) — articulation avec GECS Network.
+- [Architecture réseau](../NETWORK_ARCHITECTURE.md) — articulation avec GECS Network.
 - Fichiers : `res://ecs/default_systems.gd` / `.tscn`,
   `res://ecs/systems/s_movement.gd`, `res://ecs/systems/s_render.gd`,
   `res://ecs/systems/s_selection.gd`, `res://ecs/systems/s_pathfinding.gd`.
