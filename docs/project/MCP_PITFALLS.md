@@ -18,9 +18,8 @@ prochaine MAJ. Donc :
 
 - Les bugs constatés ne sont **pas patchés en local**.
 - Le contournement officiel est documenté ici et appliqué via le MCP existant.
-- Un brouillon d'issue upstream est conservé sous
-  `docs/project/issues/godot_agent_tools_v0.3.0_set_property.md` pour
-  remontée à l'auteur.
+- Un brouillon d'issue upstream (prêt à soumettre) est conservé en
+  [annexe de cette page](#annexe-issue-upstream) pour remontée à l'auteur.
 
 Constat empirique : `scene_set_property` réussit silencieusement (retour `ok`)
 mais la valeur n'est pas écrite au `.tscn` sur deux familles de propriétés.
@@ -196,7 +195,7 @@ serait écrasée à la prochaine MAJ. La remédiation propre est :
    (`scene_call_method` pour `unique_name_in_owner`, injection
    programmatique pour les exports typés).
 2. **Pour la communauté** : remonter à l'auteur via une issue GitHub —
-   brouillon prêt sous `docs/project/issues/godot_agent_tools_v0.3.0_set_property.md`.
+   brouillon prêt en [annexe](#annexe-issue-upstream).
 
 ---
 
@@ -226,3 +225,92 @@ Au moindre doute après un appel `scene_set_property`, **vérifier** :
 L'étape (2) est la **seule** qui couvre le bug 2, car le get-après-set
 trompe l'agent. Suite à un câblage critique via MCP, valider par lecture
 du `.tscn` reste une bonne hygiène.
+
+---
+
+## 7. Annexe — brouillon d'issue upstream {#annexe-issue-upstream}
+
+Brouillon prêt à coller comme issue GitHub sur
+[BlakeBukowsky/GodotTools](https://github.com/BlakeBukowsky/GodotTools)
+(addon v0.3.0). Reprend les deux mêmes bugs avec repros et analyse de cause
+racine, rédigé en anglais pour l'upstream.
+
+!!! info "Avant soumission"
+    Renseigner la version exacte de l'addon (`plugin.cfg` v0.3.0), et retirer ou
+    remplacer tout placeholder d'URL de projet dans le corps ci-dessous.
+
+??? note "Corps de l'issue (anglais, prêt à coller)"
+
+    **Title** — `scene_set_property silently drops two property categories: unique_name_in_owner and exports typed by Node-derived class`
+
+    ### Environment
+
+    - Addon version: **0.3.0** (`plugin.cfg`)
+    - Godot version: **4.6.2-stable**
+    - OS: Windows 10 (also relevant on all platforms — root cause is in GDScript dispatch / `PackedScene::pack` semantics, not OS-bound)
+    - MCP client: Claude Code
+
+    ### Summary
+
+    Two distinct property categories are silently dropped by `scene_set_property`. Both return success (`{value: ...}`), the addon's safety net at `scene_tools.gd:128-135` doesn't fire, and on `scene_save` the property is **absent** from the resulting `.tscn` file. Agents proceed believing the wiring is in place, then debug runtime failures back to the missing assignment.
+
+    ### Repro 1: `unique_name_in_owner = true`
+
+    ```text
+    scene_new(res://tmp/repro.tscn, root_type=Node2D, root_name=Repro)
+    scene_add_node(type=Node, name=Target, parent_path=".")
+    scene_set_property(node_path="Target", property="unique_name_in_owner", value=true)
+      → tool returns: {"value": false}     ← the echoed value is already false!
+    scene_save
+    fs_read_text(res://tmp/repro.tscn)
+      → no `unique_name_in_owner = true` line under Target
+    ```
+
+    Owner is correctly set (verified via `scene_get_property("Target", "owner")` → `Node2D` aka root). Workaround through the MCP today:
+
+    ```text
+    scene_call_method(node_path="Target", method="set_unique_name_in_owner", args=[true])
+      → property is set in memory AND serialized at save time
+    ```
+
+    ### Repro 2: `@export var foo: SomeNodeClass`
+
+    ```gdscript
+    class_name ReproHolder
+    extends Node
+
+    @export var typed_target: Node2D
+    @export var path_target: NodePath
+    ```
+
+    ```text
+    scene_new(res://tmp/repro2.tscn, root_type=Node2D)
+    scene_add_node(Node, name=Holder, parent_path=".")
+    scene_add_node(Node2D, name=PossibleTarget, parent_path=".")
+    script_attach(Holder, res://tmp/holder.gd)
+    scene_set_property(Holder, "typed_target", "../PossibleTarget")  → returns ok
+    scene_set_property(Holder, "path_target", "../PossibleTarget")   → returns ok
+    scene_get_property(Holder, "typed_target")
+      → {type: "Object", value: "../PossibleTarget"}   ← appears to be set in memory
+    scene_save
+    fs_read_text(res://tmp/repro2.tscn)
+      → path_target = NodePath("../PossibleTarget")   ← serialized correctly
+      → no `typed_target = ...` line                  ← silently dropped on save
+    ```
+
+    The native Godot editor, wiring the same export via inspector drag-drop, produces a `node_paths=PackedStringArray("typed_target")` metadata on the `[node]` line — this is what `PackedScene::pack` reads at save time to know the Object-typed slot is serializable as a NodePath. Without it, the property is omitted. No MCP-level workaround currently exists for this case; agents resort to programmatic injection in `_ready()`.
+
+    ### Root cause analysis
+
+    **Bug 1 — `unique_name_in_owner`** — `scene_tools.gd::set_property` calls `node.set(property_name, coerced)`. The property is registered with `PROPERTY_USAGE_NO_EDITOR`; empirically `node.set("unique_name_in_owner", true)` does not dispatch to `Node::set_unique_name_in_owner` (readback returns `false`), whereas the explicit setter (reachable via `scene_call_method`) works.
+
+    **Bug 2 — exports typed by Node-derived class** — `node.set(...)` stores the value on the GDScript instance, but the `node_paths` PackedStringArray metadata on the scene's `SceneState` (the bridge between an Object slot and its NodePath serialization) is set by Godot's editor pipelines when wiring via inspector drag-drop. A bare `node.set()` doesn't trigger that pipeline, so `PackedScene::pack` has no record of the slot being NodePath-serializable.
+
+    ### Suggested fix directions
+
+    - **Bug 1**: in `set_property`, when the property's PropertyInfo has a registered setter, prefer `node.call(setter_name, value)` over `node.set(name, value)`; and/or harden the safety net (lines 128-135) to also fire on non-OBJECT type mismatches so the failure surfaces instead of returning a misleading `{value: false}`.
+    - **Bug 2**: when a property is `TYPE_OBJECT` with a `hint_string` referring to a Node-derived class, resolve the node, assign it, **and** update the scene's `SceneState` `node_paths` array for that node (the missing part today).
+
+    ### Why this matters
+
+    These two cases are the classic `.tscn` wiring steps in any non-trivial scene: marking nodes accessible via `%UniqueName`, and pointing typed exports at sibling controllers. They're routinely advertised in specs as « via MCP » and routinely fail silently today.

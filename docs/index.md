@@ -37,29 +37,31 @@ des lots et refactors.
 
     [:octicons-arrow-right-24: ARCHITECTURE](project/ARCHITECTURE.md)
 
--   :material-shape-outline: **Design par thème**
+-   :material-shape-outline: **Design gameplay**
 
     ---
 
-    Modèle spatial, claims, déplacement, construction, recrutement, séquencement.
+    Modèle spatial, claims, déplacement, construction, recrutement.
 
     [:octicons-arrow-right-24: Design](project/design/README.md)
 
--   :material-lan: **Split client / serveur**
+-   :material-lan: **Réseau & multijoueur**
 
     ---
 
-    Migration vers 3 dépôts dédiés (common, client, serveur) via sous-module git.
+    Architecture authoritative-server livrée (transport, identité, session, fog)
+    et spec de réplication à venir.
 
-    [:octicons-arrow-right-24: CLIENT_SERVER_SPLIT](project/design/CLIENT_SERVER_SPLIT.md)
+    [:octicons-arrow-right-24: Réseau](project/NETWORK_ARCHITECTURE.md)
 
--   :material-cube-outline: **Framework GECS**
+-   :material-server-network: **Déploiement & infra**
 
     ---
 
-    Concepts ECS, requêtes de composants, observers, relations, réseau.
+    Split client / serveur en 3 dépôts (sous-module git) et déploiement du
+    serveur headless distant.
 
-    [:octicons-arrow-right-24: GECS](gecs/GETTING_STARTED.md)
+    [:octicons-arrow-right-24: Déploiement](project/design/CLIENT_SERVER_SPLIT.md)
 
 </div>
 

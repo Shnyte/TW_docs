@@ -63,8 +63,9 @@ plugins:
   - search:
       lang: fr
 
-# Liens relatifs internes hérités (chemins repo-root) : on tolère au lieu d'échouer
-# le build. Nettoyage = passe ultérieure.
+# La doc du framework tiers GECS (docs/gecs/**) est conservée dans le dépôt mais
+# volontairement hors navigation. Ses liens internes hérités (CHANGELOG, etc.) ne
+# résolvent pas sous MkDocs — d'où la tolérance ci-dessous plutôt qu'un échec de build.
 validation:
   nav:
     omitted_files: info
@@ -77,82 +78,41 @@ validation:
 nav:
   - Accueil: index.md
   - Prise en main:
-      - project/AGENT_ONBOARDING.md
+      - Onboarding agent: project/AGENT_ONBOARDING.md
   - Spécifications: project/SPECS.md
-  - Architecture:
-      - project/ARCHITECTURE.md
-      - project/NETWORK_GECS.md
-      - project/MCP_PITFALLS.md
-      - project/KNOWN_ISSUES.md
-  - Design par thème:
-      - project/design/README.md
-      - project/design/SPATIAL_MODEL.md
-      - project/design/SPATIAL_CLAIMS.md
-      - project/design/MOVEMENT_PATHFINDING.md
-      - project/design/BUILDING_CONSTRUCTION.md
-      - project/design/RECRUITMENT.md
-      - project/design/INPUT_SEQUENCING.md
-      - project/design/ECS_SCHEDULING.md
-      - project/design/SERVER_DEPLOYMENT.md
-      - project/design/CLIENT_SERVER_SPLIT.md
-  # - Framework GECS:
-      # - gecs/GETTING_STARTED.md
-      # - gecs/CORE_CONCEPTS.md
-      # - gecs/COMPONENT_QUERIES.md
-      # - gecs/RELATIONSHIPS.md
-      # - gecs/OBSERVERS.md
-      # - gecs/BEST_PRACTICES.md
-      # - gecs/PERFORMANCE_OPTIMIZATION.md
-      # - gecs/PERFORMANCE_TESTING.md
-      # - gecs/SERIALIZATION.md
-      # - gecs/MIGRATION_LEGACY_OBSERVER.md
-      # - gecs/DEBUG_VIEWER.md
-      # - gecs/TROUBLESHOOTING.md
-      # - Réseau GECS:
-          # - gecs/network/architecture.md
-          # - gecs/network/authority.md
-          # - gecs/network/components.md
-          # - gecs/network/configuration.md
-          # - gecs/network/sync-patterns.md
-          # - gecs/network/custom-sync-handlers.md
-          # - gecs/network/best-practices.md
-          # - gecs/network/examples.md
-          # - gecs/network/migration-v1-to-v2.md
-          # - gecs/network/troubleshooting.md
+  - Architecture & conventions:
+      - Conventions & API internes: project/ARCHITECTURE.md
+      - Cadencement ECS: project/design/ECS_SCHEDULING.md
+      - Entrée & séquencement: project/design/INPUT_SEQUENCING.md
+  - Design gameplay:
+      - Panorama: project/design/README.md
+      - Modèle spatial: project/design/SPATIAL_MODEL.md
+      - Réservations (claims): project/design/SPATIAL_CLAIMS.md
+      - Déplacement & pathfinding: project/design/MOVEMENT_PATHFINDING.md
+      - Construction: project/design/BUILDING_CONSTRUCTION.md
+      - Recrutement: project/design/RECRUITMENT.md
+  - Réseau & multijoueur:
+      - Architecture réseau: project/NETWORK_ARCHITECTURE.md
+      - Réplication (spec): project/NETWORK_REPLICATION.md
+  - Déploiement & infrastructure:
+      - Split client / serveur: project/design/CLIENT_SERVER_SPLIT.md
+      - Déploiement serveur: project/design/SERVER_DEPLOYMENT.md
+  - Outillage & qualité:
+      - Pièges MCP godot-agent-tools: project/MCP_PITFALLS.md
+      - Problèmes connus: project/KNOWN_ISSUES.md
   - Historique & refactors:
-      - Lots & migrations:
-          - project/refactor/SERVER_SKELETON.md
-          - project/refactor/SYSTEM_GROUPS_CADENCE_RENDER.md
-          - project/refactor/NET_SPECS_REVIEW.md
-          - project/refactor/NET_OWNERSHIP_SESSION.md
-          - project/refactor/NET_SNAPSHOT_CONTENT.md
-          - project/refactor/NET_DELTA_ACK.md
-          - project/refactor/NET_RELATIONS_WIRE.md
-          - project/refactor/NET_FOG_OF_WAR.md
-          - project/refactor/FOG_OF_WAR_CLIENT.md
-          - project/refactor/LOCAL_SEQUENCER_FILDELEAU.md
-          - project/refactor/CELL_ROUTING_MIGRATION.md
-          - project/refactor/WIRE_ENTITY_ID_MIGRATION.md
-          - project/refactor/SPATIAL_MIGRATION_BACKLOG.md
-          - project/refactor/STEERING.md
-          - project/refactor/STEERING_SPEC.md
+      - Panorama: project/refactor/README.md
+      - Lots livrés:
+          - Groupes de systèmes & cadence: project/refactor/SYSTEM_GROUPS_CADENCE_RENDER.md
+          - Migration cell-routing: project/refactor/CELL_ROUTING_MIGRATION.md
+          - Séquenceur fil-de-l'eau (solo): project/refactor/LOCAL_SEQUENCER_FILDELEAU.md
+      - Travaux à venir:
+          - Backlog spatial: project/refactor/SPATIAL_MIGRATION_BACKLOG.md
+          - Steering (évitement en transit): project/refactor/STEERING.md
       - Archives:
-          - project/refactor/archive/ARCHI_ISO_SLOT_GRID.md
-          - project/refactor/archive/ARCHI_PATHFINDING.md
-          - project/refactor/archive/ARCHI_PATHFINDING_STAB.md
-          - project/refactor/archive/ARCHI_TIMERS.md
-          - project/refactor/archive/BUILD_FLOW.md
-          - project/refactor/archive/CLAIMS_REGISTRY.md
-          - project/refactor/archive/CLAIMS_REGISTRY_PHASE2.md
-          - project/refactor/archive/CNC_DIRECTIONAL_BIAS.md
-          - project/refactor/archive/DROP_TRANSIT_CLAIMS_EXPERIMENT.md
-          - project/refactor/archive/FLOW_FIELD.md
-          - project/refactor/archive/INPUT_PIPELINE.md
-          - project/refactor/archive/INTEGRATION_SCENE.md
-          - project/refactor/archive/LAZY_PATH_INVALIDATION.md
-          - project/refactor/archive/PLACEMENT_CONTROLLER_V2.md
-          - project/refactor/archive/RECRUITMENT_FLOW.md
-          - project/refactor/archive/REFACTOR_MAP_MANAGER.md
-          - project/refactor/archive/REFACTOR_SYSTEM_GROUPS.md
-  - Divers:
-      - project/issues/godot_agent_tools_v0.3.0_set_property.md
+          - Panorama: project/refactor/archive/README.md
+          - Spatial & pathfinding: project/refactor/archive/spatial-pathfinding.md
+          - Claims & occupation: project/refactor/archive/claims.md
+          - Construction & recrutement: project/refactor/archive/construction-recrutement.md
+          - Entrée, intégration & timers: project/refactor/archive/entree-integration-timers.md
+          - Refactors transversaux: project/refactor/archive/refactors-transversaux.md
