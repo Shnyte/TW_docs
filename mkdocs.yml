@@ -95,30 +95,30 @@ nav:
       - project/design/ECS_SCHEDULING.md
       - project/design/SERVER_DEPLOYMENT.md
       - project/design/CLIENT_SERVER_SPLIT.md
-  - Framework GECS:
-      - gecs/GETTING_STARTED.md
-      - gecs/CORE_CONCEPTS.md
-      - gecs/COMPONENT_QUERIES.md
-      - gecs/RELATIONSHIPS.md
-      - gecs/OBSERVERS.md
-      - gecs/BEST_PRACTICES.md
-      - gecs/PERFORMANCE_OPTIMIZATION.md
-      - gecs/PERFORMANCE_TESTING.md
-      - gecs/SERIALIZATION.md
-      - gecs/MIGRATION_LEGACY_OBSERVER.md
-      - gecs/DEBUG_VIEWER.md
-      - gecs/TROUBLESHOOTING.md
-      - Réseau GECS:
-          - gecs/network/architecture.md
-          - gecs/network/authority.md
-          - gecs/network/components.md
-          - gecs/network/configuration.md
-          - gecs/network/sync-patterns.md
-          - gecs/network/custom-sync-handlers.md
-          - gecs/network/best-practices.md
-          - gecs/network/examples.md
-          - gecs/network/migration-v1-to-v2.md
-          - gecs/network/troubleshooting.md
+  # - Framework GECS:
+      # - gecs/GETTING_STARTED.md
+      # - gecs/CORE_CONCEPTS.md
+      # - gecs/COMPONENT_QUERIES.md
+      # - gecs/RELATIONSHIPS.md
+      # - gecs/OBSERVERS.md
+      # - gecs/BEST_PRACTICES.md
+      # - gecs/PERFORMANCE_OPTIMIZATION.md
+      # - gecs/PERFORMANCE_TESTING.md
+      # - gecs/SERIALIZATION.md
+      # - gecs/MIGRATION_LEGACY_OBSERVER.md
+      # - gecs/DEBUG_VIEWER.md
+      # - gecs/TROUBLESHOOTING.md
+      # - Réseau GECS:
+          # - gecs/network/architecture.md
+          # - gecs/network/authority.md
+          # - gecs/network/components.md
+          # - gecs/network/configuration.md
+          # - gecs/network/sync-patterns.md
+          # - gecs/network/custom-sync-handlers.md
+          # - gecs/network/best-practices.md
+          # - gecs/network/examples.md
+          # - gecs/network/migration-v1-to-v2.md
+          # - gecs/network/troubleshooting.md
   - Historique & refactors:
       - Lots & migrations:
           - project/refactor/SERVER_SKELETON.md
