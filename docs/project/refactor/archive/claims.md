@@ -66,7 +66,7 @@ tranché en leur défaveur.
 
 ## Expérience drop-transit claims
 
-**Exploré.** Sur une branche dédiée (`TW_0.4.0_exp`, non mergée), tester si
+**Exploré.** Sur une branche dédiée (`TW_alpha_0.4.0_exp`, non mergée), tester si
 les claims posés **pendant le transit** (node de présence courant +
 next-step) sont nécessaires, ou s'ils ne font qu'introduire des contentions
 inutiles (pics CPU sur replans en cascade, file indienne figée, explosion de

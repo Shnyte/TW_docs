@@ -335,7 +335,7 @@ l'absence d'`ext_resource` **path-only** (sans `uid=`), rare mais à corriger à
 > racine `map_manager.gd` (vestiges de l'ex-autoload, déjà signalés dans ARCHITECTURE.md).
 
 - **P0 — filet** ✅ **FAIT** : tag `pre-split` posé, backup zip. (Branche de travail :
-  `TW_0.6.1_split`.)
+  `TW_alpha_0.6.1_split`.)
 - **P1 — réorg in-place + réécriture chemins (ENCORE un projet)** ✅ **FAIT** — *seule étape risquée* :
   `git mv` du commun sous `common/` (dont `client/intent`→`common/intent`, wire de `net/`
   →`common/net/`, `sequencer_translate`→`common/sequencer/`, **tous** `ecs/systems`,
